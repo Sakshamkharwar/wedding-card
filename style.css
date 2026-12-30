@@ -1,0 +1,110 @@
+/* ==========================
+   ENVELOPE OPENING ANIMATION
+========================== */
+
+.envelope-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(135deg, #4c101a, #8b2935);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.envelope-screen.opened {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.envelope-content {
+    color: #f7dfb1;
+}
+
+.envelope-content h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    margin: 30px 0 10px;
+}
+
+.envelope-content p {
+    font-size: 13px;
+}
+
+.envelope {
+    width: 230px;
+    height: 155px;
+    margin: 45px auto 0;
+    background: #f5d9a1;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 10px 35px #26080c;
+    border-radius: 5px;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #d8b77d;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    z-index: 3;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #bd8b42;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+.envelope-letter {
+    position: absolute;
+    background: #fff5df;
+    color: #84212c;
+    inset: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+}
+
+.envelope-letter span {
+    color: #a82b38;
+}
+
+#openInvitation {
+    padding: 14px 28px;
+    margin-top: 30px;
+    background: #e5c184;
+    color: #651923;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 2px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#openInvitation:hover {
+    background: white;
+    transform: scale(1.05);
+}
+#openInvitation a{
+    text-decoration: none;
+    color: #651923;
+}
